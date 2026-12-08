@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta name="description" content="2026年12月29日から31日の香川の旅程。立ち寄り先と遊具のある公園の写真・地図、温泉、うどん店の案内。">
+<meta name="description" content="2026年12月29日から31日の香川の旅程。公園や昼食候補を写真と地図で確認できます。">
 <title>香川の帰省しおり｜2026年12月29日〜31日</title>
 <style>
 :root{--ink:#172a28;--muted:#4a605a;--accent:#065951;--brand:#123831;--border:#d8e0d8;--paper:#fbfaf5;--sand:#eee8db;--white:#fff;--warm:#fff2d6;--gold:#f5cf81}
@@ -70,7 +70,12 @@
   .tide-note .tide-day,.tide-note .tide-weekday{display:block;white-space:nowrap}
   .tide-note td{overflow-wrap:normal}
 }
-.park-options{margin:24px 0}.park-heading{display:flex;gap:4px 16px;flex-wrap:wrap;align-items:baseline;margin:0 0 4px}.park-heading .section-title{margin:0}.park-intro{color:var(--muted);margin-bottom:10px;font-size:.9rem}.park-card h4{font-size:1.17rem;line-height:1.35;margin:4px 0 6px;overflow-wrap:anywhere}.park-card .park-photo{aspect-ratio:1.65;background:#e6ece6}.park-card .park-photo img{object-fit:contain}.map-marker[data-kind=park],.map-list button[data-kind=park] .map-key{background:#236290}.map-filter[hidden]{display:none}
+.park-options{margin:24px 0}.park-heading{display:flex;gap:4px 16px;flex-wrap:wrap;align-items:baseline;margin:0 0 4px}.park-heading .section-title{margin:0}.park-intro{color:var(--muted);margin-bottom:10px;font-size:.9rem}.park-card h4{font-size:1.17rem;line-height:1.35;margin:4px 0 6px;overflow-wrap:anywhere}.park-card .park-photo{aspect-ratio:1.65;background:#e6ece6}.park-card .park-photo img{object-fit:contain}.map-marker[data-kind=park],.map-list button[data-kind=park] .map-key{background:#236290}
+.map-legend{display:flex;flex-wrap:wrap;gap:5px 14px;margin:0 0 10px;padding:0;list-style:none;font-size:.79rem;color:var(--muted)}
+.map-legend li{display:flex;align-items:center;gap:5px;white-space:nowrap}
+.map-legend li::before{content:"";width:10px;height:10px;border-radius:50%;background:#14594b}
+.map-legend [data-kind=park]::before{background:#236290}.map-legend [data-kind=choice]::before{background:#96540f}.map-legend [data-kind=closed]::before{background:#626c69}
+.lunch-options{margin-bottom:18px}.lunch-options>.minor{margin-bottom:10px}.lunch-options h4{font-size:1.12rem;line-height:1.35;margin:3px 0 6px;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -85,13 +90,15 @@
 <section class="trip-map" id="trip-map" aria-labelledby="map-title">
   <div class="map-heading">
     <div><h2 id="map-title">立ち寄り先を地図で選ぶ</h2><p>日付を切り替え、番号か施設名を押すと場所の詳細を表示します。</p></div>
-    <div class="map-control" role="group" aria-label="地図の日付と表示内容">
+    <div class="map-control" role="group" aria-label="地図の日付">
       <button type="button" data-map-switch="29" aria-pressed="true">12/29（火）</button>
       <button type="button" data-map-switch="30" aria-pressed="false">12/30（水）</button>
       <button type="button" data-map-switch="31" aria-pressed="false">12/31（木）</button>
-      <button type="button" class="map-filter" id="map-park-filter" aria-pressed="false" aria-controls="map-canvas map-list">公園の位置を表示</button>
     </div>
   </div>
+  <ul class="map-legend" aria-label="地図の凡例">
+    <li data-kind="park">遊具のある公園</li><li data-kind="choice">ほかの候補</li><li data-kind="main">空港・宿など</li><li data-kind="closed">閉館</li>
+  </ul>
   <div class="map-layout">
     <div class="map-canvas" id="map-canvas" role="group" aria-label="旅行先の位置">
       <div class="map-tiles" aria-hidden="true"></div><div class="map-pins"></div>
@@ -109,7 +116,17 @@
   <noscript><p>地図を操作するにはJavaScriptを有効にしてください。各施設欄にも地図リンクがあります。</p></noscript>
 </section>
 <section class="day" id="day29"><header class="dayhead"><div class="date"><span>12月</span><strong>29</strong><span>（火）</span></div><div><h2>ヤドン公園から観音寺へ</h2><p>高松12:55着 · ヴィラで夕食と天然温泉</p></div></header>
-<div class="route"><span>高松空港</span><span class="arrow">→</span><span>近くでうどん（時間があれば）</span><span class="arrow">→</span><span>ヤドン公園</span><span class="arrow">→</span><span class="choice-pill">寄り道するなら銭形砂絵</span><span class="arrow">→</span><span>グランプレミア瀬戸内</span><a class="map-jump" href="#trip-map" data-map-day="29">この日の地図を見る</a></div><p class="choice-note"><strong>父母ヶ浜は30日の午前〜13:00を候補に</strong> 29日は高松空港12:55着で、干潮の目安は12:00まで。到着日に寄るなら銭形砂絵を候補に。</p>
+<div class="route"><span>高松空港</span><span class="arrow">→</span><a href="#day29-udon">セルフうどん（当日選ぶ）</a><span class="arrow">→</span><span>ヤドン公園</span><span class="arrow">→</span><span class="choice-pill">寄り道するなら銭形砂絵</span><span class="arrow">→</span><span>グランプレミア瀬戸内</span><a class="map-jump" href="#trip-map" data-map-day="29">この日の地図を見る</a></div>
+<section class="lunch-options" aria-labelledby="day29-udon">
+<h3 class="section-title" id="day29-udon">昼食候補｜セルフうどん</h3>
+<p class="minor">12:55の空港到着後、荷物の受け取りやレンタカーの時間を見て、下の3店から当日1店を選ぶ。綾南店はヤドン公園の先なので、公園のあとにも寄れます。</p>
+<div class="grid">
+<article class="card"><div class="card-body"><span class="tag">綾川町・陶／公園に着く前</span><h4>うどん玉吉 本店</h4><p><strong>10:00〜18:00（売り切れ次第終了）</strong></p><p>セルフ式。テーブル席があり、子ども用うどんも選べます。</p><p class="minor">通常は無休。12/29個別の営業案内は未確認。</p><div class="links"><a href="https://udon-tamayoshi-honten.com/">店舗公式</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%86%E3%81%A9%E3%82%93%E7%8E%89%E5%90%89%20%E6%9C%AC%E5%BA%97%20%E9%A6%99%E5%B7%9D%E7%9C%8C%E7%B6%BE%E6%AD%8C%E9%83%A1%E7%B6%BE%E5%B7%9D%E7%94%BA%E9%99%B62743-1">Google マップ</a></div></div></article>
+<article class="card"><div class="card-body"><span class="tag">高松市・香南町／空港を出て早めに</span><h4>空海房（くうかいぼう）</h4><p><strong>6:30〜15:00</strong></p><p>天ぷらを自分で取るセルフ式。とり天などのトッピングを選べます。</p><p class="minor">通常は年中無休。12/29個別の営業案内は未確認。</p><div class="links"><a href="https://fuso-140.sun.bindcloud.jp/kukaibo.html">店舗公式</a><a href="https://www.ohk.co.jp/programs/kinbaku/article/44584/">店内・メニューの紹介</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E7%A9%BA%E6%B5%B7%E6%88%BF%EF%BC%88%E3%81%8F%E3%81%86%E3%81%8B%E3%81%84%E3%81%BC%E3%81%86%EF%BC%89%20%E9%A6%99%E5%B7%9D%E7%9C%8C%E9%AB%98%E6%9D%BE%E5%B8%82%E9%A6%99%E5%8D%97%E7%94%BA%E5%B2%A1199">Google マップ</a></div></div></article>
+<article class="card"><div class="card-body"><span class="tag">綾川町・小野／公園の先、観音寺方面</span><h4>こだわり麺や 綾南店</h4><p><strong>6:30〜15:00</strong></p><p>香川のセルフうどんチェーン。100席、駐車場40台。</p><p class="minor">公式の全店休業は1/1〜1/3。12/29（火）は通常の定休日にも当たりません。</p><div class="links"><a href="https://kodawarimenya.com/shop_detail03.html">店舗公式</a><a href="https://kodawarimenya.com/news_list.html">年始休業の案内</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%93%E3%81%A0%E3%82%8F%E3%82%8A%E9%BA%BA%E3%82%84%20%E7%B6%BE%E5%8D%97%E5%BA%97%20%E9%A6%99%E5%B7%9D%E7%9C%8C%E7%B6%BE%E6%AD%8C%E9%83%A1%E7%B6%BE%E5%B7%9D%E7%94%BA%E5%B0%8F%E9%87%8E503-1">Google マップ</a></div></div></article>
+</div>
+</section>
+<p class="choice-note"><strong>父母ヶ浜は30日の午前〜13:00を候補に</strong> 29日は高松空港12:55着で、干潮の目安は12:00まで。到着日に寄るなら銭形砂絵を候補に。</p>
 <div class="grid">
 <article class="card"><figure class="photo"><img src="https://yadon.my-kagawa.jp/images/park/img_park2023.jpg" alt="ヤドンをかたどった遊具のある公園" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption><a href="https://yadon.my-kagawa.jp/park/">ヤドンパラダイス in 香川</a></figcaption></figure><div class="card-body"><span class="tag">綾川・公園</span><h3>ヤドン公園</h3><p>ヤドンをモチーフにした遊具で遊べる公園。正式名称は「ひだまり公園 あやがわ」。</p><p class="minor">案内上の開園時間は7:00〜20:00。</p><div class="links"><a href="https://yadon.my-kagawa.jp/park/">公園の案内</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%A4%E3%83%89%E3%83%B3%E5%85%AC%E5%9C%92%20%E7%B6%BE%E5%B7%9D">地図</a></div></div></article>
 <article class="card"><figure class="photo"><img src="https://www.my-kagawa.jp/image/rendering/attraction_image/6519/trim.660/3/2?v=f54a6db718fe06597eb601d6525e2473b6af4240" alt="父母ヶ浜の風景" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption><a href="https://www.my-kagawa.jp/point/3213/">父母ヶ浜｜香川県観光協会</a></figcaption></figure><div class="card-body"><span class="tag">三豊・寄り道候補</span><h3>父母ヶ浜</h3><p>干潮時の潮だまりに空が映る海岸。水鏡を見たいなら、潮が引いて風が弱い時間を選ぶ。</p><p class="minor">29日は到着前に干潮の時間帯が終わるため、行くなら30日の午前〜13:00。</p><div class="links"><a href="https://www.my-kagawa.jp/point/3213/">アクセス・見頃</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E7%88%B6%E6%AF%8D%E3%83%B6%E6%B5%9C">地図</a></div></div></article>
@@ -127,7 +144,7 @@
   <div class="links"><a href="https://www.mitoyo-kanko.com/photoplan/">三豊市観光交流局の見頃カレンダー</a><a href="https://www.data.jma.go.jp/kaiyou/db/tide/suisan/suisan.php?LV=DL&amp;S_HILO=on&amp;de=30&amp;ds=16&amp;me=12&amp;ms=12&amp;stn=TX&amp;ye=2026&amp;ys=2026">気象庁の潮位表（多度津）</a></div>
 </section>
 <section class="park-options" aria-labelledby="parks-29">
-<div class="park-heading"><h3 class="section-title" id="parks-29">遊具のある公園</h3><a class="map-jump" href="#trip-map" data-map-day="29" data-map-parks>公園の位置を地図で見る</a></div>
+<div class="park-heading"><h3 class="section-title" id="parks-29">遊具のある公園</h3><a class="map-jump" href="#trip-map" data-map-day="29">この日の地図で公園を見る</a></div>
 <p class="park-intro">高松空港から観音寺へ西に向かう日の予備候補。12:55の到着から宿の15:00到着予定までに余裕があれば、ヤドン公園と入れ替えるか、どれか1か所に短く立ち寄る。</p>
 <div class="grid">
 <article class="card park-card"><figure class="photo park-photo"><img src="https://www.city.mitoyo.lg.jp/material/images/group/12/DSC06759.jpg" alt="ローラーすべり台と斜面の遊具" loading="lazy" decoding="async"><figcaption><a href="https://www.city.mitoyo.lg.jp/kakuka/seisaku/sangyo/13/4750.html">三豊市</a></figcaption></figure><div class="card-body"><span class="tag">三豊市三野町・道の駅</span><h4>コスモランドみの</h4><p>長いローラーすべり台とアスレチックがあり、芝生でも走って遊べます。</p><p class="minor">西へ向かう途中、三野町で少し北へ寄る候補。道の駅で休憩もできます。</p><p class="minor">公園は年中無休。モノライダーは有料で、天候などにより運休することがあります。</p><div class="links"><a href="https://park-mino.info/facility/cosumo_land.php">施設の案内</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%B3%E3%82%B9%E3%83%A2%E3%83%A9%E3%83%B3%E3%83%89%E3%81%BF%E3%81%AE%20%E9%81%93%E3%81%AE%E9%A7%85%E3%81%B5%E3%82%8C%E3%81%82%E3%81%84%E3%83%91%E3%83%BC%E3%82%AF%E3%81%BF%E3%81%AE">Google マップ</a></div></div></article>
@@ -155,7 +172,7 @@
 </div>
 <p class="choice-note"><strong>父母ヶ浜に行くなら午前〜13:00。</strong> 潮の時間に合わせて他の候補と調整。<a href="#beach-tide">干潮と日の入り</a>・<a href="https://www.my-kagawa.jp/point/3213/">父母ヶ浜</a>・<a href="https://www.city.kanonji.kagawa.jp/soshiki/21/333.html">銭形砂絵</a></p><aside class="closed"><strong>市場水族館（いちばすいぞくかん）</strong>　高松市中央卸売市場の旧青果棟（高松市瀬戸内町40-12）にあった仮設の水族館。2026年9月28日に閉館しました。屋島山上の新屋島水族館は休館中で、2027年春にリニューアル予定です。<div class="links"><a href="https://www.setouchi-sics.com/ja/news/entry-108.html">SICSの施設紹介（ご指定のリンク）</a><a href="https://www.city.takamatsu.kagawa.jp/kurashi/kosodate/toshokan/tosho-event/mizubenotosyokan.html">高松市の閉館情報</a><a href="https://r.goope.jp/new-yashima-aq/">新屋島水族館の公式案内</a></div></aside>
 <section class="park-options" aria-labelledby="parks-30">
-<div class="park-heading"><h3 class="section-title" id="parks-30">遊具のある公園</h3><a class="map-jump" href="#trip-map" data-map-day="30" data-map-parks>公園の位置を地図で見る</a></div>
+<div class="park-heading"><h3 class="section-title" id="parks-30">遊具のある公園</h3><a class="map-jump" href="#trip-map" data-map-day="30">この日の地図で公園を見る</a></div>
 <p class="park-intro">観音寺から高松へ向かう途中で、外遊びの時間を足すなら。丸亀・坂出の海側を通るときや、高松のホテルに着く前に、その日のルートに合う場所を1か所選べます。</p>
 <div class="grid">
 <article class="card park-card"><figure class="photo park-photo"><img src="https://utazu-umihotaru.jp/cont/wp-content/themes/utazu-umihotaru2026/img/about/img_about05.jpg" alt="うたづ臨海公園のカラフルな遊具広場" loading="lazy" decoding="async"><figcaption><a href="https://utazu-umihotaru.jp/about/">うたづ海ホタル</a></figcaption></figure><div class="card-body"><span class="tag">宇多津町・四国水族館の隣</span><h4>うたづ臨海公園</h4><p>海沿いに16基の遊具と芝生広場。小さな子向けの遊具や屋根付きの休憩所もあります。</p><p class="minor">丸亀から高松へ海沿いを通るなら、短めの外遊びに。</p><p class="minor">館内施設「うたづ海ホタル」は12/28〜1/3休館。町の案内では年末年始も屋外公園を利用できます。</p><div class="links"><a href="https://utazu-umihotaru.jp/about/">公園・休館日の案内</a><a href="https://sanpomichi.town.utazu.lg.jp/spot/entry/new/007525/">町の年末利用案内</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%86%E3%81%9F%E3%81%A5%E8%87%A8%E6%B5%B7%E5%85%AC%E5%9C%92%20%E9%81%8A%E5%85%B7%E5%BA%83%E5%A0%B4%20%E5%AE%87%E5%A4%9A%E6%B4%A5%E7%94%BA">Google マップ</a></div></div></article>
@@ -170,18 +187,26 @@
 <div class="links"><a href="https://www.jrclement.co.jp/takamatsu/">ホテル公式</a><a href="https://www.jrclement.co.jp/takamatsu/anpanman/">アンパンマンルーム</a><a href="https://www.jrclement.co.jp/takamatsu/restaurant/vent/v_breakfast/">朝食</a><a href="https://www.google.com/maps/search/?api=1&amp;query=JR%E3%83%9B%E3%83%86%E3%83%AB%E3%82%AF%E3%83%AC%E3%83%A1%E3%83%B3%E3%83%88%E9%AB%98%E6%9D%BE">地図</a></div>
 </div></article>
 </section>
-<section class="day" id="day31"><header class="dayhead"><div class="date"><span>12月</span><strong>31</strong><span>（木）</span></div><div><h2>高松の朝とうどん、羽田へ</h2><p>松並店で昼食 · JAL480は高松13:35発</p></div></header>
-<div class="route"><span>ホテルで朝食</span><span class="arrow">→</span><span>公園または雨天案</span><span class="arrow">→</span><span>さぬき麺業 松並店</span><span class="arrow">→</span><span>高松空港</span><a class="map-jump" href="#trip-map" data-map-day="31">この日の地図を見る</a></div>
+<section class="day" id="day31"><header class="dayhead"><div class="date"><span>12月</span><strong>31</strong><span>（木）</span></div><div><h2>高松の朝とうどん、羽田へ</h2><p>昼食はうどん2店から選ぶ · JAL480は高松13:35発</p></div></header>
+<div class="route"><span>ホテルで朝食</span><span class="arrow">→</span><span>公園または雨天案</span><span class="arrow">→</span><a href="#day31-udon">うどん（松並店か、わら家）</a><span class="arrow">→</span><span>高松空港</span><a class="map-jump" href="#trip-map" data-map-day="31">この日の地図を見る</a></div>
 <div class="grid">
 <article class="card"><figure class="photo"><img src="https://cdn-mapple.net/Normal/%E9%A6%99%E5%B7%9D%E7%9C%8C/37000158_3877_2.jpg" alt="峰山公園・はにわっ子広場" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption><a href="https://www.mapple.net/original/512558/?pg=3">まっぷる</a></figcaption></figure><div class="card-body"><span class="tag">晴れ・外遊び</span><h3>峰山公園</h3><p>遊具のある「はにわっ子広場」などで体を動かせる。</p><p class="minor">午前中に一か所だけ選ぶと、昼食と空港への移動に余裕を持ちやすい。</p><div class="links"><a href="https://www.mineyama-park.com/">公園マップ</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B3%B0%E5%B1%B1%E5%85%AC%E5%9C%92%20%E3%81%AF%E3%81%AB%E3%82%8F%E3%81%A3%E5%AD%90%E5%BA%83%E5%A0%B4">地図</a></div></div></article>
 <article class="card"><figure class="photo"><img src="https://www.my-kagawa.jp/image/rendering/feature_paragraph_image/2821/keep/858?v=f45da8db397105e1a06cbca3bc24802d58d95f78" alt="飛来峰から眺める栗林公園の南湖" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption><a href="https://www.my-kagawa.jp/ritsuringarden/feature/ritsuringarden/viewspot">香川県観光協会</a></figcaption></figure><div class="card-body"><span class="tag">晴れ・庭園散策</span><h3>栗林公園</h3><p>池や松を眺める大名庭園。飛来峰から南湖を見渡せる。</p><p class="minor">12月は通常7:00〜17:00。滞在時間に合わせて散策。</p><div class="links"><a href="https://www.my-kagawa.jp/ritsuringarden">園内案内</a><a href="https://www.my-kagawa.jp/ritsuringarden/feature/ritsuringarden/guide">開園・料金</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%A0%97%E6%9E%97%E5%85%AC%E5%9C%92%20%E6%9D%B1%E9%96%80">地図</a></div></div></article>
 <article class="card"><figure class="photo"><img src="https://kidslandus.com/admin/wp-content/uploads/2025/02/IMG_1916.jpeg" alt="キッズランドUS 香川高松店の紹介写真" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption><a href="https://kidslandus.com/shop/kagawa-takamatsu/">キッズランドUS</a></figcaption></figure><div class="card-body"><span class="tag">雨なら・室内遊び</span><h3>キッズランドUS 香川高松店</h3><p>瓦町フラッグ4階。ジャングルジムやボールプール、ベビーコーナーがある。</p><p class="minor">12/31は10:00〜18:00、休日料金。帰りの便に合わせて午前の短時間利用。</p><div class="links"><a href="https://kidslandus.com/shop/kagawa-takamatsu/">営業時間・料金</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%AD%E3%83%83%E3%82%BA%E3%83%A9%E3%83%B3%E3%83%89US%20%E9%A6%99%E5%B7%9D%E9%AB%98%E6%9D%BE%E5%BA%97%20%E7%93%A6%E7%94%BA%E3%83%95%E3%83%A9%E3%83%83%E3%82%B0">地図</a></div></div></article>
 </div>
+<h3 class="section-title" id="day31-udon">うどんは2店から当日選ぶ</h3>
+<p class="choice-note">空港へ向かう途中で寄りやすいのは松並店。わら家は屋島へ回るので、公園を早めに出られて待ち時間にも余裕がある日に。13:35発の便に合わせ、レンタカー返却を済ませてターミナルに<strong>12:35ごろ</strong>が目安。 <a href="https://www.takamatsu-airport.com/qa/index.php">空港の到着目安</a></p>
 <article class="meal"><div class="gallery"><figure class="photo"><img src="https://www.my-kagawa.jp/image/rendering/attraction_image/1991/trim.660/3/2?v=36f39cf4f54edc04dd9774194db27f8134deb1c9" alt="さぬき麺業 松並店のうどん" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption><a href="https://www.my-kagawa.jp/udon/523/">香川県観光協会</a></figcaption></figure><figure class="photo"><img src="https://takamatsu-udmap.jp/ud/2020013000109/file_contents/20200106_200106_0002.jpg" alt="さぬき麺業 松並店の外観" loading="lazy" decoding="async" referrerpolicy="no-referrer"><figcaption><a href="https://takamatsu-udmap.jp/ud/2020013000109/">たかまつユニバーサルデザインマップ</a></figcaption></figure></div><div class="stay-body">
-<span class="tag">昼食 · 確定</span><h3>さぬき麺業 松並店</h3><p>高松駅方面から高松空港へ車で向かう途中に立ち寄る、席で注文するうどん店。天丼セットや天ぷら釜あげもある。</p>
+<span class="tag">昼食候補 · 空港方面</span><h3>さぬき麺業 松並店</h3><p>高松駅方面から高松空港へ車で向かう途中に立ち寄る、席で注文するうどん店。天丼セットや天ぷら釜あげもある。</p>
 <dl class="specs"><div><dt>場所</dt><dd>高松市西ハゼ町235-1</dd></div><div><dt>通常営業時間</dt><dd>8:00〜18:00 · 年中無休</dd></div></dl>
 <p class="note">2024・2025年の大晦日は8:00〜18:00に営業。2026年12月31日個別の告知は未確認。<a href="tel:0878664981">087-866-4981</a></p>
 <div class="links"><a href="https://shop.sanukiudon.co.jp/pages/shoplist">公式店舗案内</a><a href="https://www.my-kagawa.jp/udon/523/">メニュー・駐車場</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%95%E3%81%AC%E3%81%8D%E9%BA%BA%E6%A5%AD%20%E6%9D%BE%E4%B8%A6%E5%BA%97">地図</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=JR%E3%83%9B%E3%83%86%E3%83%AB%E3%82%AF%E3%83%AC%E3%83%A1%E3%83%B3%E3%83%88%E9%AB%98%E6%9D%BE&amp;destination=%E9%AB%98%E6%9D%BE%E7%A9%BA%E6%B8%AF&amp;travelmode=driving&amp;waypoints=%E3%81%95%E3%81%AC%E3%81%8D%E9%BA%BA%E6%A5%AD%20%E6%9D%BE%E4%B8%A6%E5%BA%97">ホテル→松並店→高松空港</a></div>
+</div></article>
+<article class="meal"><div class="gallery"><figure class="photo"><img src="https://www.shikokumura.or.jp/wp-content/uploads/2021/10/20220607051149.jpg" alt="わら家のたらいに入った釜揚げうどん" loading="lazy" decoding="async"><figcaption><a href="https://www.shikokumura.or.jp/guide/facilities/shikokumura-waraya-udon/">四国村</a></figcaption></figure></div><div class="stay-body">
+<span class="tag">昼食候補 · 屋島</span><h3>ざいごうどん 本家わら家</h3><p>屋島のふもとの古民家で、名物の釜揚げうどん。大きなたらいの「家族うどん」は4〜5人前で、分けて食べられます。</p>
+<dl class="specs"><div><dt>場所</dt><dd>高松市屋島中町91</dd></div><div><dt>通常営業時間</dt><dd>9:30〜17:30（L.O. 17:00）</dd></div></dl>
+<p class="note"><strong>12/31は営業予定。</strong> 12/4の公式告知で年末年始の営業を案内。屋島経由で空港まで車で約40分が目安です。混雑やレンタカー返却を見込んで、行くなら早めに。</p>
+<div class="links"><a href="https://waraya.doorblog.jp/archives/60160008.html">年末年始の公式案内</a><a href="https://www.shikokumura.or.jp/guide/facilities/shikokumura-waraya-udon/">営業時間・メニュー</a><a href="https://www.wara-ya.co.jp/access.html">アクセス</a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%96%E3%81%84%E3%81%94%E3%81%86%E3%81%A9%E3%82%93%20%E6%9C%AC%E5%AE%B6%E3%82%8F%E3%82%89%E5%AE%B6%20%E9%AB%98%E6%9D%BE%E5%B8%82%E5%B1%8B%E5%B3%B6%E4%B8%AD%E7%94%BA91">地図</a><a href="https://www.google.com/maps/dir/?api=1&amp;origin=%E3%81%96%E3%81%84%E3%81%94%E3%81%86%E3%81%A9%E3%82%93%20%E6%9C%AC%E5%AE%B6%E3%82%8F%E3%82%89%E5%AE%B6&amp;destination=%E9%AB%98%E6%9D%BE%E7%A9%BA%E6%B8%AF&amp;travelmode=driving">わら家→高松空港</a><a href="tel:0878433115">087-843-3115</a></div>
 </div></article>
 </section>
 </main>
@@ -191,12 +216,14 @@
 <script>
 
 const mapDays = {
-  29: ['airport','yadon','beach','sand','villa'],
-  30: ['villa','sand','beach','konpira','reoma','gruun','hotel','zoo','market'],
-  31: ['hotel','mine','ritsu','kids','udon','airport']
+  29: ['airport','kukaibo','tamayoshi','yadon','menya','mino','fudo','beach','sand','villa','ichi'],
+  30: ['villa','sand','beach','konpira','reoma','gruun','utazu','seto','tarumi','hotel','zoo','market'],
+  31: ['hotel','mine','ritsu','kids','udon','waraya','airport']
 };
-const parkStops = {"29":["airport","yadon","mino","fudo","ichi","villa"],"30":["villa","utazu","seto","tarumi","hotel"]};
  const mapPlaces = {
+  kukaibo: ["空海房（くうかいぼう）",34.228749,134.029588,"choice","29日の昼食候補。空港を出て早めに寄るなら。通常6:30〜15:00。","空海房 高松市香南町岡199"],
+  tamayoshi: ["うどん玉吉 本店",34.256347,133.957122,"choice","29日の昼食候補。綾川町・陶。子ども用うどんあり。通常10:00〜18:00、売り切れ次第終了。","うどん玉吉 本店 綾川町陶2743-1"],
+  menya: ["こだわり麺や 綾南店",34.249453,133.90879,"choice","29日の昼食候補。ヤドン公園の先、観音寺方面。通常6:30〜15:00。","こだわり麺や 綾南店 綾川町小野503-1"],
    mino: ["コスモランドみの",34.226343,133.722817,"park","西へ向かう途中、三野町で少し北へ寄る候補。道の駅で休憩もできます。 公園は年中無休。モノライダーは有料で、天候などにより運休することがあります。","コスモランドみの 道の駅ふれあいパークみの"],
    fudo: ["不動の滝カントリーパーク",34.149553,133.673084,"park","観音寺へ入る前に立ち寄りやすい候補。遊具と芝生の両方で遊べます。 公園は年中開放・入園無料。年末はパットゴルフ場が休み。","不動の滝カントリーパーク 三豊市"],
    ichi: ["一の宮公園",34.085744,133.637247,"park","宿より南の豊浜へ足を延ばす候補。時間が取れそうなときに。 県の案内では公園は休園日なし・無料駐車場あり。受付施設「海の家」は年末休み。","一の宮公園 観音寺市豊浜町"],
@@ -204,7 +231,7 @@ const parkStops = {"29":["airport","yadon","mino","fudo","ichi","villa"],"30":["
    seto: ["瀬戸大橋記念公園",34.351823,133.826423,"park","坂出から橋のたもとまで少し北へ。遊具と芝生でゆっくり遊ぶならここ。 屋外公園は無休。記念館は12/29〜1/1休館。年末の駐車場は17:30閉鎖なので昼のうちに。","瀬戸大橋記念公園 こども広場 坂出市"],
    tarumi: ["マンモスプレイパークTARUMI",34.374027,133.942123,"park","五色台東側の海沿いを回り、高松駅へ向かう前に立ち寄る候補。 無料駐車場あり。12/30の屋外遊具・駐車場の特別な利用案内は確認できていません。","マンモスプレイパークTARUMI 高松市亀水中央公園"],
   airport: ['高松空港', 34.217148,134.02356,'main','飛行機の発着。29日は12:55着、31日は13:35発。'],
-  yadon: ['ヤドン公園',34.247056,133.932912,'main','綾川町。ヤドンをモチーフにした遊具。'],
+  yadon: ['ヤドン公園',34.247056,133.932912,'park','綾川町。ヤドンをモチーフにした遊具。'],
   beach: ['父母ヶ浜',34.188310,133.646831,'choice','三豊市。水鏡を狙うなら30日の7:30〜13:00。29日は到着前に干潮の時間帯が終わる。'],
   sand: ['銭形砂絵',34.133999,133.642337,'choice','観音寺市。砂絵の位置を表示。車の行き先は銭形展望台。','銭形展望台 観音寺'],
   villa: ['グランプレミア瀬戸内',34.129837,133.639664,'main','観音寺の１泊目。隣に天然温泉の琴弾廻廊。'],
@@ -213,10 +240,11 @@ const parkStops = {"29":["airport","yadon","mino","fudo","ichi","villa"],"30":["
   gruun: ['グルーンまるがめ／Mooovi',34.301918,133.797974,'choice','丸亀市の海側。12/30は事前LINE予約必須。100分入替制。','グルーンまるがめ'],
   zoo: ['しろとり動物園',34.250237,134.383774,'choice','東かがわ市。高松から東へ足を延ばす候補。'],
   konpira: ['金刀比羅宮',34.183989,133.809390,'choice','琴平町。ピンは御本宮付近。','金刀比羅宮 表参道'],
-  mine: ['峰山公園',34.330100,134.026017,'choice','高松市。晴れたら「はにわっ子広場」へ。','峰山公園 はにわっ子広場'],
+  mine: ['峰山公園',34.330100,134.026017,'park','高松市。晴れたら「はにわっ子広場」へ。','峰山公園 はにわっ子広場'],
   ritsu: ['栗林公園',34.328167,134.045167,'choice','高松市。ピンは東門側。','栗林公園 東門'],
   kids: ['キッズランドUS 香川高松店',34.338688,134.052551,'choice','雨なら瓦町フラッグ４階。12/31は10:00から。'],
-  udon: ['さぬき麺業 松並店',34.319996,134.031601,'main','31日の昼食。高松駅方面から空港へ向かう途中。'],
+     udon: ['さぬき麺業 松並店',34.319996,134.031601,'choice','31日の昼食候補。高松駅方面から空港へ向かう途中。'],
+   waraya: ['ざいごうどん 本家わら家',34.343977,134.106458,'choice','31日の昼食候補。屋島のふもと。年末年始も営業予定。空港まで車で約40分が目安。'],
   market: ['市場水族館（閉館）',34.350559,134.029404,'closed','高松市中央卸売市場・旧青果棟。2026年9月28日閉館。','高松市中央卸売市場 旧青果棟']
 };
 const mapTiles = new Set(JSON.parse(document.getElementById('map-data').textContent));
@@ -226,12 +254,9 @@ const pinLayer = mapCanvas.querySelector('.map-pins');
 const scaleLabel = mapCanvas.querySelector('.map-scale');
 const mapList = document.getElementById('map-list');
 const zoomButton = document.getElementById('map-zoom');
- const parkFilter = document.getElementById('map-park-filter');
 let activeDay = '29';
 let selected = 'airport';
 let zoomed = false;
- let parkMode = false;
- const visiblePlaces = () => parkMode ? parkStops[activeDay] : mapDays[activeDay];
 
 function worldPosition(lat, lon) {
   const size = 256 * 2**12;
@@ -269,16 +294,12 @@ function selectPlace(id) {
   if(zoomed) renderMap();
   else updateMapSelection();
 }
-function switchMapDay(day, showParks = false) {
+function switchMapDay(day) {
    activeDay = day;
-   parkMode = showParks && Boolean(parkStops[day]);
-   parkFilter.hidden = !parkStops[day];
-   parkFilter.setAttribute('aria-pressed', String(parkMode));
-   parkFilter.textContent = parkMode ? '当日の候補一覧に戻る' : '公園の位置を表示';
-   selected = visiblePlaces()[0];
+  selected = mapDays[day][0];
   zoomed = false;
   for (const button of document.querySelectorAll('[data-map-switch]')) button.setAttribute('aria-pressed',String(button.dataset.mapSwitch===day));
-  mapList.replaceChildren(...visiblePlaces().map((id,i)=>{
+  mapList.replaceChildren(...mapDays[day].map((id,i)=>{
     const item = document.createElement('li');
     item.append(markerButton(id,i,'map-list-button'));
     return item;
@@ -286,7 +307,7 @@ function switchMapDay(day, showParks = false) {
   renderMap();
 }
 function renderMap() {
-  const ids = visiblePlaces();
+  const ids = mapDays[activeDay];
   const width = mapCanvas.clientWidth;
   const height = mapCanvas.clientHeight;
   if(!width || !height) return;
@@ -342,9 +363,8 @@ function renderMap() {
   updateMapSelection();
 }
 zoomButton.addEventListener('click',()=>{zoomed=!zoomed;renderMap();});
-parkFilter.addEventListener('click',()=>switchMapDay(activeDay,!parkMode));
- for (const btn of document.querySelectorAll('[data-map-switch]')) btn.addEventListener('click',()=>switchMapDay(btn.dataset.mapSwitch,parkMode));
-for (const link of document.querySelectorAll('[data-map-day]')) link.addEventListener('click',()=>switchMapDay(link.dataset.mapDay,link.hasAttribute('data-map-parks')));
+ for (const btn of document.querySelectorAll('[data-map-switch]')) btn.addEventListener('click',()=>switchMapDay(btn.dataset.mapSwitch));
+for (const link of document.querySelectorAll('[data-map-day]')) link.addEventListener('click',()=>switchMapDay(link.dataset.mapDay));
 new ResizeObserver(renderMap).observe(mapCanvas);
 switchMapDay(activeDay);
 
